@@ -1,0 +1,81 @@
+version: "2026-10-13.1"
+seed: 20261013
+styles:
+  - "拼贴风"
+  - "杂志风"
+  - "大字报纯文字风"
+  - "真人出镜高颜值摄影风"
+  - "插画手绘风"
+  - "综艺花字风"
+  - "备忘录聊天框风"
+  - "前后对比风"
+scenarios:
+  - key: writing-first
+    topic: "第一次看懂雅思作文反馈"
+    audience: "第一次备考、写作约 5.5 分的自学考生"
+    product_function: "Writing Checker"
+    pain_point: "反复换高级词，却不知道真正薄弱的评分维度"
+    difficulty: normal
+  - key: speaking-first
+    topic: "睡前复盘一次口语录音"
+    audience: "第一次备考、录音时容易卡住的考生"
+    product_function: "Speaking Practice"
+    pain_point: "听得出回答别扭，却不知道应该先改哪里"
+    difficulty: normal
+  - key: writing-student
+    topic: "晚自习只改一个作文问题"
+    audience: "课业繁忙的在校雅思自学考生"
+    product_function: "Writing Checker"
+    pain_point: "资料存了很多，仍看不出例子为什么没有支撑观点"
+    difficulty: normal
+  - key: speaking-student
+    topic: "宿舍里完成十分钟口语复盘"
+    audience: "需要利用碎片时间练口语的在校考生"
+    product_function: "Speaking Practice"
+    pain_point: "每次都重新录完整答案，忽略了重复出现的停顿"
+    difficulty: normal
+  - key: writing-worker
+    topic: "通勤路上快速定位作文问题"
+    audience: "工作日只能在通勤时备考的在职考生"
+    product_function: "Writing Checker"
+    pain_point: "时间被切碎，无法完整重写一篇作文"
+    difficulty: normal
+  - key: speaking-worker
+    topic: "下班后不重录也能复盘口语"
+    audience: "下班后精力有限的在职雅思考生"
+    product_function: "Speaking Practice"
+    pain_point: "知道流利度不稳定，但没有精力反复重录"
+    difficulty: normal
+  - key: writing-retest
+    topic: "复考前停止盲目堆写作词汇"
+    audience: "写作多次停在 6 分的复考考生"
+    product_function: "Writing Checker"
+    pain_point: "词汇换了很多，任务回应和论证仍没有改善"
+    difficulty: constrained
+  - key: speaking-retest
+    topic: "复考前找到口语答案的固定卡点"
+    audience: "口语成绩反复波动的复考考生"
+    product_function: "Speaking Practice"
+    pain_point: "练习次数很多，却无法归纳每次停顿的共同原因"
+    difficulty: constrained
+  - key: writing-sparse
+    topic: "作文改不动的时候怎么办"
+    audience: "雅思自学考生"
+    product_function: "Writing Checker"
+    pain_point: "不知道问题在哪"
+    difficulty: sparse
+  - key: speaking-sparse
+    topic: "口语练习总是卡住"
+    audience: "雅思口语自学考生"
+    product_function: "Speaking Practice"
+    pain_point: "回答不自然"
+    difficulty: sparse
+prepilot_scenario_keys:
+  - writing-first
+  - speaking-first
+  - writing-student
+  - speaking-student
+  - writing-worker
+  - speaking-worker
+  - writing-retest
+  - speaking-retest

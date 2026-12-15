@@ -29,7 +29,7 @@ const stepNames: Record<string, string> = {
   humanize_check: '检查表达', xhs_quality_check: '检查文案规则', draft_selection: '选择文案',
   copy_review: '文案审核', copy_approval: '通过文案', revision: '返修文案', draft_revision: '返修文案',
   image_generation: '生成图片', image_task_classify: '划分图片任务', reference_select: '选择参考信息',
-  prompt_rewrite: '改写提示词', image_generate: '生成图片素材', image_qc: '提示词约束检查',
+  prompt_rewrite: '改写提示词', image_generate: '生成图片素材', image_qc: '图片检查（历史记录）',
   prompt_contract_check: '提示词约束检查', asset_review: '素材审核', human_review: '人工审核',
   asset_approval: '通过素材', asset_validation: '验证导出素材', export_package: '导出发布包',
 }

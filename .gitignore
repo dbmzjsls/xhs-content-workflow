@@ -15,6 +15,7 @@ xhs_workflow.db
 
 exports/
 references/
+evaluation_runs/
 
 frontend/node_modules/
 frontend/dist/

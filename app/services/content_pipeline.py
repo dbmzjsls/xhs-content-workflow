@@ -34,6 +34,8 @@ class PipelineProvider(Protocol):
         self, brief: dict[str, Any], angle: str, examples: dict[str, list[dict[str, Any]]]
     ) -> dict[str, Any]: ...
 
+    def generate_direct(self, brief: dict[str, Any], policy: dict[str, Any]) -> dict[str, Any]: ...
+
     def repair_candidate(
         self,
         draft: dict[str, Any],
@@ -175,6 +177,9 @@ class MockPipelineProvider:
     def generate_candidate(self, brief, angle, examples):
         return _candidate_for_angle(brief, angle)
 
+    def generate_direct(self, brief, policy):
+        return _candidate_for_angle(brief, ANGLES[0])
+
     def repair_candidate(self, draft, brief, angle, issues):
         repaired = dict(draft)
         body = str(repaired.get("body") or "")
@@ -241,6 +246,9 @@ def _mock_revision_body(instructions: str) -> str:
 class OpenAICompatiblePipelineProvider:
     name = "openai-compatible"
 
+    def __init__(self) -> None:
+        self.last_call_metadata: dict[str, Any] = {}
+
     @property
     def model(self) -> str:
         return get_settings().openai_compatible_model
@@ -263,6 +271,16 @@ class OpenAICompatiblePipelineProvider:
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
             ],
         )
+        usage = getattr(response, "usage", None)
+        self.last_call_metadata = {
+            "request_id": getattr(response, "id", None),
+            "model": getattr(response, "model", None) or settings.openai_compatible_model,
+            "usage": {
+                "input_tokens": getattr(usage, "prompt_tokens", None),
+                "output_tokens": getattr(usage, "completion_tokens", None),
+                "total_tokens": getattr(usage, "total_tokens", None),
+            },
+        }
         try:
             data = json.loads(response.choices[0].message.content or "")
         except (AttributeError, IndexError, json.JSONDecodeError) as exc:
@@ -273,6 +291,16 @@ class OpenAICompatiblePipelineProvider:
         return self._complete(
             "Return only a JSON object with title, body, tags, and first_comment. Do not make sales promises.",
             {"brief": brief, "angle": angle, "examples": examples},
+        )
+
+    def generate_direct(self, brief, policy):
+        return self._complete(
+            (
+                "Return only a JSON object with title, body, tags, and first_comment. "
+                "Follow every supplied hard rule, do not make sales promises, and write one complete "
+                "Xiaohongshu draft directly from the brief."
+            ),
+            {"brief": brief, "hard_rules": policy},
         )
 
     def repair_candidate(self, draft, brief, angle, issues):
@@ -388,7 +416,10 @@ def rank_candidates(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def generate_candidate_round(
-    brief: dict[str, Any], provider: PipelineProvider | None = None
+    brief: dict[str, Any],
+    provider: PipelineProvider | None = None,
+    *,
+    include_attempts: bool = False,
 ) -> dict[str, Any]:
     policy = load_policy()
     selected = select_examples(brief)
@@ -399,6 +430,12 @@ def generate_candidate_round(
         draft = _strict_draft(draft)
         draft.update({"candidate": number, "angle": angle, "source": provider.name, "repair_attempts": 0})
         evaluated = _evaluate_candidate(draft, policy)
+        attempts = [{
+            "stage": "initial",
+            "draft": _draft_fields(draft),
+            "hard_report": evaluated["hard_report"],
+            "provider_metadata": dict(getattr(provider, "last_call_metadata", {})),
+        }]
         if not evaluated["hard_report"]["passed"]:
             repaired = provider.repair_candidate(
                 _draft_fields(draft), brief, angle, evaluated["hard_report"]["issues"]
@@ -406,6 +443,14 @@ def generate_candidate_round(
             repaired = _strict_draft(repaired)
             repaired.update({"candidate": number, "angle": angle, "source": provider.name, "repair_attempts": 1})
             evaluated = _evaluate_candidate(repaired, policy)
+            attempts.append({
+                "stage": "automatic_repair",
+                "draft": _draft_fields(repaired),
+                "hard_report": evaluated["hard_report"],
+                "provider_metadata": dict(getattr(provider, "last_call_metadata", {})),
+            })
+        if include_attempts:
+            evaluated["attempts"] = attempts
         candidates.append(evaluated)
     ranked = rank_candidates(candidates)
     recommended = next((item["candidate"] for item in ranked if item["recommended"]), None)
