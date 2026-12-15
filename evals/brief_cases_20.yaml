@@ -1,0 +1,161 @@
+version: 1
+cases:
+  - id: zh-writing-first-rubric
+    brief:
+      topic: "第一次看懂雅思大作文四项评分反馈"
+      audience: "初次备考、写作停在 5.5 分的自学考生"
+      product_function: "Writing Checker"
+      pain_point: "一直死磕替换高级词，却不知道任务回应和论证才是主要扣分项"
+      style_preference: "备忘录聊天框风"
+
+  - id: zh-writing-example-link
+    brief:
+      topic: "终于发现作文例子为什么撑不住论点"
+      audience: "课业繁忙的在校雅思自学大学生"
+      product_function: "Writing Checker"
+      pain_point: "背了很多万能语料，写进段落里却总显得和中心观点脱节"
+      style_preference: "前后对比风"
+
+  - id: zh-writing-commute-review
+    brief:
+      topic: "下班通勤路上二十分钟复盘一段作文"
+      audience: "工作日只有碎片时间备考的在职考生"
+      product_function: "Writing Checker"
+      pain_point: "回家太累没精力整篇重写，碎片时间又不知道从哪一句改起"
+      style_preference: "杂志风"
+
+  - id: zh-writing-retest-plateau
+    brief:
+      topic: "写作三战卡在 6 分后我停掉了背模板"
+      audience: "写作多次停在 6.0 分的复考提分考生"
+      product_function: "Writing Checker"
+      pain_point: "模板和长难句背了一大堆，考场作文却总被判套路化"
+      style_preference: "大字报纯文字风"
+
+  - id: zh-writing-task1-overview
+    brief:
+      topic: "小作文图表题不再流水账报数字"
+      audience: "小作文容易写超时的学术类雅思考生"
+      product_function: "Writing Checker"
+      pain_point: "每次看到折线图和柱状图都从头报到尾，抓不住核心对比趋势"
+      style_preference: "拼贴风"
+
+  - id: zh-writing-cohesion-fix
+    brief:
+      topic: "删掉生硬连接词后段落反而更顺了"
+      audience: "习惯堆砌过渡短语的雅思写作备考者"
+      product_function: "Writing Checker"
+      pain_point: "每句开头都塞连接词，读起来像翻译腔，连贯性反而被扣分"
+      style_preference: "插画手绘风"
+
+  - id: zh-writing-night-edit
+    brief:
+      topic: "睡前只精改一段比盲目刷三篇有用"
+      audience: "考前两周焦虑刷题的自学雅思考生"
+      product_function: "Writing Checker"
+      pain_point: "每天硬逼自己写整篇却从不复盘，同样的逻辑漏洞反复出现"
+      style_preference: "真人出镜高颜值摄影风"
+
+  - id: zh-writing-prompt-trap
+    brief:
+      topic: "审题漏掉半个问法让我白写两百字"
+      audience: "容易跑题的 Task 2 双边讨论题考生"
+      product_function: "Writing Checker"
+      pain_point: "自以为论据写得很满，其实只回应了题干里一半的限定条件"
+      style_preference: "综艺花字风"
+
+  - id: zh-writing-self-study-notes
+    brief:
+      topic: "把收藏夹吃灰的写作攻略换成了错题单"
+      audience: "收藏上百篇干货却下笔卡壳的备考党"
+      product_function: "Writing Checker"
+      pain_point: "资料存了几个 G 越看越慌，真正动笔还是不知道自己错在哪"
+      style_preference: "备忘录聊天框风"
+
+  - id: zh-writing-sparse-brief
+    brief:
+      topic: "作文改不动时先定位一句核心病句"
+      audience: "雅思写作自学考生"
+      product_function: "Writing Checker"
+      pain_point: "写完只觉得别扭，却看不出具体哪里需要调整"
+      style_preference: "前后对比风"
+
+  - id: zh-speaking-bedtime-replay
+    brief:
+      topic: "睡前十分钟回听口语录音不再尴尬"
+      audience: "一开口录音就紧张卡壳的初考考生"
+      product_function: "Speaking Practice"
+      pain_point: "自己回听总觉得口音和表达别扭，却不知道先改流利度还是词汇"
+      style_preference: "备忘录聊天框风"
+
+  - id: zh-speaking-dorm-drill
+    brief:
+      topic: "宿舍里不重录也能找出口语固定停顿"
+      audience: "只能在宿舍碎片练口语的在校考生"
+      product_function: "Speaking Practice"
+      pain_point: "每次练完都从头重录一整遍，忽略了每次都在举例前卡顿的习惯"
+      style_preference: "拼贴风"
+
+  - id: zh-speaking-worker-energy
+    brief:
+      topic: "加班后精力见底时的轻量化口语复盘"
+      audience: "下班后精力有限的在职雅思备考者"
+      product_function: "Speaking Practice"
+      pain_point: "知道回答展开不够自然，但下班后实在没精力约人模考两小时"
+      style_preference: "真人出镜高颜值摄影风"
+
+  - id: zh-speaking-part2-cuecard
+    brief:
+      topic: "Part 2 串题总像背稿，换了拆解思路"
+      audience: "口语卡在 5.5 到 6.0 的复考考生"
+      product_function: "Speaking Practice"
+      pain_point: "背完题库答案一被追问就断片，语调平得像在朗读课文"
+      style_preference: "前后对比风"
+
+  - id: zh-speaking-part3-depth
+    brief:
+      topic: "Part 3 被考官连环追问时怎么稳住逻辑"
+      audience: "想冲刺口语 6.5 以上的进阶自学考生"
+      product_function: "Speaking Practice"
+      pain_point: "Part 1 和 Part 2 还能应付，一到 Part 3 抽象题就只能重复车轱辘话"
+      style_preference: "杂志风"
+
+  - id: zh-speaking-filler-words
+    brief:
+      topic: "戒掉每句开头疯狂重复口头禅的小方法"
+      audience: "紧张时频繁卡顿拖音的雅思口语考生"
+      product_function: "Speaking Practice"
+      pain_point: "平时自己没察觉，复盘转写文本才发现全是无意义的填充词"
+      style_preference: "综艺花字风"
+
+  - id: zh-speaking-sparse-brief
+    brief:
+      topic: "口语回答听着很干巴该先调哪一步"
+      audience: "雅思口语自学考生"
+      product_function: "Speaking Practice"
+      pain_point: "答案不自然，但分不清是缺细节还是句式太单一"
+      style_preference: "插画手绘风"
+
+  - id: zh-cefr-vocab-level
+    brief:
+      topic: "自测真实水平后不再盲目刷超纲词表"
+      audience: "准备启动备考但摸不清英语底子的考生"
+      product_function: "CEFR Level Check"
+      pain_point: "直接拿高阶词表硬背，写进作文里全是不合语境的生造表达"
+      style_preference: "大字报纯文字风"
+
+  - id: zh-writing-cefr-balance
+    brief:
+      topic: "用准 B2 到 C1 常用词比硬塞生僻词稳"
+      audience: "词汇量不小但写作表达失真的雅思考生"
+      product_function: "CEFR Level Check"
+      pain_point: "总想用冷门词显得高级，结果搭配出错导致意思完全跑偏"
+      style_preference: "杂志风"
+
+  - id: zh-exam-week-checklist
+    brief:
+      topic: "考前七天把精力收拢到高频失分动作"
+      audience: "临考一周心态焦虑的全科自学雅思考生"
+      product_function: "Writing Checker"
+      pain_point: "考前想同时补写作和口语，越复习越乱不知道该先抓哪一块"
+      style_preference: "拼贴风"
